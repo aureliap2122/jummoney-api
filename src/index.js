@@ -8,7 +8,8 @@ import {
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+// Gambar transaksi dikirim sebagai data URL (sudah dikecilkan di PWA), jadi batas default 100kb terlalu kecil
+app.use(express.json({ limit: "2mb" }));
 
 app.get("/", (req, res) => res.json({ message: "API JumMoney berjalan" }));
 app.use("/api/categories", categoryRoutes);
