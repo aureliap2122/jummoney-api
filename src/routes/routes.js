@@ -3,6 +3,7 @@ import {
   CategoryController as C,
   TransactionController as T,
   SummaryController as S,
+  DreamController as D,
 } from "../controllers/controllers.js";
 
 export const categoryRoutes = express.Router();
@@ -22,3 +23,12 @@ transactionRoutes.delete("/:id", T.remove);
 export const summaryRoutes = express.Router();
 summaryRoutes.get("/", S.all);
 summaryRoutes.get("/:month", S.byMonth);
+
+export const dreamRoutes = express.Router();
+dreamRoutes.get("/", D.getAll);
+dreamRoutes.get("/:id", D.getById);
+dreamRoutes.post("/", D.create);
+dreamRoutes.put("/:id", D.update);
+dreamRoutes.delete("/:id", D.remove);
+dreamRoutes.post("/:id/savings", D.addSaving);
+dreamRoutes.delete("/:id/savings/:savingId", D.removeSaving);

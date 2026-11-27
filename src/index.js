@@ -4,6 +4,7 @@ import {
   categoryRoutes,
   transactionRoutes,
   summaryRoutes,
+  dreamRoutes,
 } from "./routes/routes.js";
 
 const app = express();
@@ -15,6 +16,7 @@ app.get("/", (req, res) => res.json({ message: "API JumMoney berjalan" }));
 app.use("/api/categories", categoryRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/summary", summaryRoutes);
+app.use("/api/dreams", dreamRoutes);
 
 if (!process.env.VERCEL) {
   const port = process.env.PORT || 3000;
